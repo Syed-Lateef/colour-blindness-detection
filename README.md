@@ -38,80 +38,31 @@ The [input table](data/counts.csv) transcribes all twelve totals from page 15 of
 
 All four patterns specify predictions for **exons 2 through 5**. Those exons contribute 811 L and 953 M counts, for a total of 1,764. Pooling the counts would hide the fact that only exon 4 has more L than M matches.
 
-## How I compared the patterns
+## A percentage of what?
 
-### 1. Translate each prediction into a share
-
-Each number below represents L matches **per 100 M matches**. For example, 50 L plus 100 M gives 150 matches, of which 50 ÷ 150 = 33.3% are L.
+The course’s Module 5, part 1, slide 22 defines each percentage as the **fraction of all matches assigned to L**. The earlier version of this project divided by the M count alone. That changed the winner. The slide also resolves a discrepancy in the submitted report about C3’s last entry.
 
 | Pattern | Exon 2 | Exon 3 | Exon 4 | Exon 5 |
 |---|---:|---:|---:|---:|
-| C0 | 50 | 50 | 50 | 50 |
-| C1 | 100 | 100 | 0 | 0 |
-| C2 | 33 | 33 | 100 | 100 |
-| C3 | 33 | 33 | 33 | 100 |
+| Observed | 43.8% | 39.6% | 54.0% | 45.8% |
+| C0 | 50% | 50% | 50% | 50% |
+| C1 | 100% | 100% | 0% | 0% |
+| C2 | 33% | 33% | 100% | 100% |
+| C3 | 33% | 33% | 33% | 100% |
 
-**Source discrepancy.** The submitted Python code and notebook specify 100 for the last C3 entry. The written report lists 33 there. This analysis follows the code. It also uses the literal ratio 33 per 100, giving 33 ÷ 133 ≈ 24.8%.
+![Recorded and predicted proportions](results/chart.png)
 
-![Observed L shares and the four predicted patterns](results/chart.png)
+Exon 4 has 190 L and 162 M matches. C0 expects half of 352, or 176 of each. C2 expects all 352 to be L. Even one M match conflicts with that exact prediction.
 
-Read the bottom-left panel first. C2 predicts 50% L in exons 4 and 5, close to the recorded 54.0% and 45.8%. Its predictions for exons 2 and 3 fall well short.
+## How I checked the fit
 
-### 2. Keep the total fixed
+For each exon, multiply its total by the predicted share to get the expected L count. The remainder goes to M. I measure the mismatch with binomial deviance, twice the sum of observed × ln(observed / expected) for the two counts. A perfect match scores zero. A positive count where a model expects zero rules it out under the literal model. The [calculation table](results/comparisons.csv) shows all 16 comparisons.
 
-For exon 4, the recorded split is 190 L and 162 M. C2 predicts 100 L per 100 M, an even split.
+**C0 is the only compatible pattern across all four exons.** Its mismatch score is 25.90. All the others predict 100% or 0% somewhere both counts are positive. Exon 3 contributes the largest mismatch for C0. Leaving out any one exon still favours C0. Without exon 5, C3 also becomes possible but scores 90.99 versus 20.62 for C0.
 
-| Calculation | Result |
-|---|---:|
-| Recorded total | 190 + 162 = 352 |
-| Predicted L share | 100 ÷ (100 + 100) = 50% |
-| Expected L and M counts | 176 each |
-| Recorded minus expected | +14 L and −14 M |
+![Robustness to leaving out one exon](results/sensitivity.png)
 
-Expected counts are averages, so they can include decimals. [All 16 comparisons](results/comparisons.csv) show observed counts, predicted shares, expected counts, gaps and scores.
-
-### 3. Give every mismatch a score
-
-I used **binomial deviance**. It gives zero for an exact match. A gap of ten percentage points matters more across hundreds of matches than across ten. Lower scores are better.
-
-For each gene, multiply its observed count by the natural logarithm of observed divided by expected. Add the two terms and double the sum. For C2 on exon 4 this gives
-
-```text
-2 × [190 × ln(190 / 176) + 162 × ln(162 / 176)] ≈ 2.23
-```
-
-An observed zero contributes zero. A positive observation with an expected zero makes a pattern incompatible. This happens for C1 in both exons 4 and 5. The JSON uses `null` for these scores.
-
-### 4. Add the four scores and check the winner
-
-| Pattern | Exon 2 | Exon 3 | Exon 4 | Exon 5 | Total |
-|---|---:|---:|---:|---:|---:|
-| C0 | 19.13 | 4.73 | 63.10 | 48.28 | 135.24 |
-| C1 | 6.20 | 12.19 | Impossible | Impossible | Impossible |
-| **C2** | 69.03 | 29.27 | 2.23 | 5.27 | **105.80** |
-| C3 | 69.03 | 29.27 | 136.31 | 5.27 | 239.88 |
-
-Totals use unrounded values. **C2 leads C0 by 29.44 points.** C0 fits the first two scored exons better. C2 more than makes up that difference on exons 4 and 5.
-
-## Does one exon change the answer?
-
-![Contributions from each exon and changes in the lead when an exon is removed](results/sensitivity.png)
-
-On the left, each bar compares C0 and C2 on one exon. On the right, each bar compares their totals after the indicated omission. Positive differences favour C2 because they mean C0 accumulated more mismatch points.
-
-| Omitted exon | C0 | C2 | C3 | Closest | Lead |
-|---|---:|---:|---:|---|---:|
-| None | 135.24 | 105.80 | 239.88 | C2 | 29.44 |
-| 2 | 116.11 | 36.77 | 170.85 | C2 | 79.34 |
-| 3 | 130.51 | 76.53 | 210.62 | C2 | 53.97 |
-| 4 | 72.14 | 103.57 | 103.57 | C0 | 31.43 |
-| 5 | 86.96 | 100.53 | 234.61 | C0 | 13.57 |
-
-C1 remains incompatible in every run. Removing exon 4 makes C2 and C3 identical on the remaining exons. **Removing either exon 4 or exon 5 puts C0 first.** This is a sensitivity check on the same observations, with no independent test set.
-
-### Limits of the conclusion
-
-The original coursework used a different subset-counting calculation. This reanalysis uses deviance as a descriptive comparison. Counting shared matches complicates the assumption that observations are independent. Even the winning pattern misses exon 2 by about 19 percentage points. Scores do not represent disease probabilities. The dataset contains no clinical labels against which to measure diagnostic accuracy.
+These are strict predictions with no allowance for misassignment. Shared matches may also violate independence. The course folder has the reference and transformed sequence, but lacks the original reads and index map. I verified the transcription against the report and could not independently recount the matches. There are no clinical labels. The scores are descriptive and cannot establish diagnostic accuracy.
 
 ## Reproduce the results
 

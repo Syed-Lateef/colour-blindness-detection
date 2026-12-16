@@ -61,35 +61,35 @@
       "fits": [
         {
           "exon": 2,
-          "share": 0.3333333333333333,
-          "expected_red": 134.66666666666666,
-          "expected_green": 269.33333333333337,
-          "gap": 42.33333333333334,
-          "score": 19.131001144700463
+          "share": 0.5,
+          "expected_red": 202.0,
+          "expected_green": 202.0,
+          "gap": -25.0,
+          "score": 6.20401376751893
         },
         {
           "exon": 3,
-          "share": 0.3333333333333333,
-          "expected_red": 92.66666666666666,
-          "expected_green": 185.33333333333334,
-          "gap": 17.333333333333343,
-          "score": 4.731218173159725
+          "share": 0.5,
+          "expected_red": 139.0,
+          "expected_green": 139.0,
+          "gap": -29.0,
+          "score": 12.190070733161953
         },
         {
           "exon": 4,
-          "share": 0.3333333333333333,
-          "expected_red": 117.33333333333333,
-          "expected_green": 234.66666666666669,
-          "gap": 72.66666666666667,
-          "score": 63.09737713614378
+          "share": 0.5,
+          "expected_red": 176.0,
+          "expected_green": 176.0,
+          "gap": 14.0,
+          "score": 2.229627529418323
         },
         {
           "exon": 5,
-          "share": 0.3333333333333333,
-          "expected_red": 243.33333333333331,
-          "expected_green": 486.6666666666667,
-          "gap": 90.66666666666669,
-          "score": 48.27859322599005
+          "share": 0.5,
+          "expected_red": 365.0,
+          "expected_green": 365.0,
+          "gap": -31.0,
+          "score": 5.2721023915468805
         }
       ]
     },
@@ -104,19 +104,19 @@
       "fits": [
         {
           "exon": 2,
-          "share": 0.5,
-          "expected_red": 202.0,
-          "expected_green": 202.0,
-          "gap": -25.0,
-          "score": 6.20401376751893
+          "share": 1.0,
+          "expected_red": 404.0,
+          "expected_green": 0.0,
+          "gap": -227.0,
+          "score": null
         },
         {
           "exon": 3,
-          "share": 0.5,
-          "expected_red": 139.0,
-          "expected_green": 139.0,
-          "gap": -29.0,
-          "score": 12.190070733161953
+          "share": 1.0,
+          "expected_red": 278.0,
+          "expected_green": 0.0,
+          "gap": -168.0,
+          "score": null
         },
         {
           "exon": 4,
@@ -147,35 +147,35 @@
       "fits": [
         {
           "exon": 2,
-          "share": 0.24812030075187969,
-          "expected_red": 100.2406015037594,
-          "expected_green": 303.7593984962406,
-          "gap": 76.7593984962406,
-          "score": 69.03224628053272
+          "share": 0.33,
+          "expected_red": 133.32,
+          "expected_green": 270.68,
+          "gap": 43.68000000000001,
+          "score": 20.424476190828358
         },
         {
           "exon": 3,
-          "share": 0.24812030075187969,
-          "expected_red": 68.97744360902256,
-          "expected_green": 209.02255639097746,
-          "gap": 41.02255639097744,
-          "score": 29.265507618503136
+          "share": 0.33,
+          "expected_red": 91.74000000000001,
+          "expected_green": 186.26,
+          "gap": 18.25999999999999,
+          "score": 5.26647811322092
         },
         {
           "exon": 4,
-          "share": 0.5,
-          "expected_red": 176.0,
-          "expected_green": 176.0,
-          "gap": 14.0,
-          "score": 2.229627529418323
+          "share": 1.0,
+          "expected_red": 352.0,
+          "expected_green": 0.0,
+          "gap": -162.0,
+          "score": null
         },
         {
           "exon": 5,
-          "share": 0.5,
-          "expected_red": 365.0,
-          "expected_green": 365.0,
-          "gap": -31.0,
-          "score": 5.2721023915468805
+          "share": 1.0,
+          "expected_red": 730.0,
+          "expected_green": 0.0,
+          "gap": -396.0,
+          "score": null
         }
       ]
     },
@@ -190,35 +190,35 @@
       "fits": [
         {
           "exon": 2,
-          "share": 0.24812030075187969,
-          "expected_red": 100.2406015037594,
-          "expected_green": 303.7593984962406,
-          "gap": 76.7593984962406,
-          "score": 69.03224628053272
+          "share": 0.33,
+          "expected_red": 133.32,
+          "expected_green": 270.68,
+          "gap": 43.68000000000001,
+          "score": 20.424476190828358
         },
         {
           "exon": 3,
-          "share": 0.24812030075187969,
-          "expected_red": 68.97744360902256,
-          "expected_green": 209.02255639097746,
-          "gap": 41.02255639097744,
-          "score": 29.265507618503136
+          "share": 0.33,
+          "expected_red": 91.74000000000001,
+          "expected_green": 186.26,
+          "gap": 18.25999999999999,
+          "score": 5.26647811322092
         },
         {
           "exon": 4,
-          "share": 0.24812030075187969,
-          "expected_red": 87.33834586466165,
-          "expected_green": 264.6616541353384,
-          "gap": 102.66165413533835,
-          "score": 136.31178506592747
+          "share": 0.33,
+          "expected_red": 116.16000000000001,
+          "expected_green": 235.83999999999997,
+          "gap": 73.83999999999999,
+          "score": 65.30054131089767
         },
         {
           "exon": 5,
-          "share": 0.5,
-          "expected_red": 365.0,
-          "expected_green": 365.0,
-          "gap": -31.0,
-          "score": 5.2721023915468805
+          "share": 1.0,
+          "expected_red": 730.0,
+          "expected_green": 0.0,
+          "gap": -396.0,
+          "score": null
         }
       ]
     }
@@ -227,57 +227,57 @@
     {
       "omit": null,
       "scores": [
-        135.238189679994,
+        25.895814421646087,
         null,
-        105.79948382000106,
-        239.88164135651022
+        null,
+        null
       ],
-      "winner": 2,
-      "margin": 29.43870585999295
+      "winner": 0,
+      "compatible": 1
     },
     {
       "omit": 2,
       "scores": [
-        116.10718853529355,
+        19.691800654127157,
         null,
-        36.76723753946834,
-        170.8493950759775
+        null,
+        null
       ],
-      "winner": 2,
-      "margin": 79.3399509958252
+      "winner": 0,
+      "compatible": 1
     },
     {
       "omit": 3,
       "scores": [
-        130.5069715068343,
+        13.705743688484134,
         null,
-        76.53397620149792,
-        210.61613373800708
+        null,
+        null
       ],
-      "winner": 2,
-      "margin": 53.97299530533638
+      "winner": 0,
+      "compatible": 1
     },
     {
       "omit": 4,
       "scores": [
-        72.14081254385025,
+        23.666186892227763,
         null,
-        103.56985629058273,
-        103.56985629058273
+        null,
+        null
       ],
       "winner": 0,
-      "margin": 31.42904374673249
+      "compatible": 1
     },
     {
       "omit": 5,
       "scores": [
-        86.95959645400396,
+        20.623712030099206,
         null,
-        100.52738142845418,
-        234.60953896496332
+        null,
+        90.99149561494696
       ],
       "winner": 0,
-      "margin": 13.56778497445022
+      "compatible": 2
     }
   ]
 }

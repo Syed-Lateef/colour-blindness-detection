@@ -1,4 +1,4 @@
-"""Audit saved exon counts and compare four proposed red-to-green ratios."""
+"""Audit saved exon counts and compare four proposed red shares."""
 
 import csv
 import json
@@ -7,8 +7,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "results"
-# Each row states red matches per 100 green matches for exons 2, 3, 4, 5.
-# C3 follows the submitted assignment code. Its report had a different last entry.
+# Each row states percent of all matches assigned to red for exons 2, 3, 4, 5.
+# Module 5, part 1, slide 22 specifies the fractions, including C3’s final 100%.
 RATIOS = {
     "C0": [50, 50, 50, 50],
     "C1": [100, 100, 0, 0],
@@ -33,8 +33,8 @@ def read_counts():
 def deviance(red, green, ratio):
     # A positive count with a zero expectation has infinite deviance.
     # JSON null denotes that case. A zero observed count contributes zero.
-    p = ratio / (100 + ratio)
-    if p == 0 and red:
+    p = ratio / 100
+    if (p == 0 and red) or (p == 1 and green):
         return None
     total = red + green
     return 2 * sum(
@@ -53,7 +53,7 @@ def compare(rows):
     for name, ratios in RATIOS.items():
         fits = []
         for r, ratio in zip(scored, ratios, strict=True):
-            share = ratio / (100 + ratio)
+            share = ratio / 100
             red, green = r["red"], r["green"]
             expected = (red + green) * share
             fits.append(
@@ -81,7 +81,7 @@ def compare(rows):
                 omit=skip,
                 scores=totals,
                 winner=ranked[0][1],
-                margin=ranked[1][0] - ranked[0][0],
+                compatible=len(ranked),
             )
         )
     return dict(counts=rows, models=models, scenarios=scenarios)
@@ -102,7 +102,7 @@ def main():
                 "exon",
                 "observed_red",
                 "observed_green",
-                "red_per_100_green",
+                "predicted_red_percent",
                 "expected_red_share",
                 "expected_red",
                 "expected_green",

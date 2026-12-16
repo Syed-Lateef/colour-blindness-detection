@@ -105,12 +105,12 @@ def plots(r):
         style(ax)
         ax.set_title(m["name"], loc="left", color=INK, weight="bold")
         ax.set(
-            xlim=(-0.02, 0.69),
+            xlim=(-0.02, 1.22),
             ylim=(3.6, -0.6),
             yticks=range(4),
             yticklabels=[f"Exon {i}" for i in range(2, 6)],
         )
-        ax.set_xticks([0, 0.25, 0.5], ["0%", "25%", "50%"])
+        ax.set_xticks([0, 0.5, 1], ["0%", "50%", "100%"])
         for i, fit in enumerate(m["fits"]):
             obs = r["counts"][i + 1]["share"]
             ax.barh(i, obs, color="#93b9fa", height=0.52)
@@ -121,58 +121,45 @@ def plots(r):
     fig.savefig(OUT / "chart.png", dpi=150)
     plt.close(fig)
 
-    fig, axes = plt.subplots(1, 2, figsize=(12, 5.1), facecolor="#f7faff")
-    fig.subplots_adjust(left=0.085, right=0.97, wspace=0.46, top=0.75, bottom=0.16)
-    fig.text(
-        0.04,
-        0.9,
-        "Why the closest pattern changes",
+    fig, ax = plt.subplots(figsize=(10, 4.4), layout="constrained")
+    style(ax)
+    ax.set_title(
+        "Which predictions allow the recorded counts?",
+        loc="left",
+        pad=16,
         color=INK,
-        fontsize=21,
         weight="bold",
+        fontsize=16,
     )
-    for ax in axes:
-        style(ax)
-        ax.set_facecolor("none")
-        ax.axvline(0, color=INK, lw=0.9)
-    for ax, title, labels, gaps in [
-        (
-            axes[0],
-            "Contribution from each exon",
-            [f"Exon {i}" for i in range(2, 6)],
-            [
-                a["score"] - b["score"]
-                for a, b in zip(r["models"][0]["fits"], r["models"][2]["fits"])
-            ],
-        ),
-        (
-            axes[1],
-            "Lead after leaving one exon out",
-            ["All four", "Omit 2", "Omit 3", "Omit 4", "Omit 5"],
-            [s["scores"][0] - s["scores"][2] for s in r["scenarios"]],
-        ),
-    ]:
-        ax.set_title(title, loc="left", color=INK, weight="bold", pad=13)
-        ax.set(yticks=range(len(labels)), yticklabels=labels, xlim=(-100, 120))
-        ax.invert_yaxis()
-        for i, gap in enumerate(gaps):
-            col = BLUE if gap > 0 else GOLD
-            ax.barh(i, gap, color=col, height=0.55)
-            ax.text(
-                gap + (4 if gap > 0 else -4),
-                i,
-                f"C{2 if gap>0 else 0} · {abs(gap):.2f}",
-                va="center",
-                ha="left" if gap > 0 else "right",
-                color=INK,
-                fontsize=10,
+    for y, scenario in enumerate(r["scenarios"]):
+        for x, score in enumerate(scenario["scores"]):
+            finite = score is not None
+            ax.add_patch(
+                plt.Rectangle(
+                    (x - 0.48, y - 0.45),
+                    0.96,
+                    0.9,
+                    color="#d4e6ff" if finite else "#eff3f9",
+                )
             )
-        ax.set_xticks([-50, 0, 50, 100])
-        ax.set_xlabel(
-            "← C0 closer      Score difference      C2 closer →",
-            color=SLATE,
-            labelpad=10,
-        )
+            ax.text(
+                x,
+                y,
+                f"{score:.2f}" if finite else "Ruled out",
+                color=INK if finite else SLATE,
+                ha="center",
+                va="center",
+            )
+    ax.set(
+        xlim=(-0.5, 3.5),
+        ylim=(4.5, -0.5),
+        xticks=range(4),
+        xticklabels=[m["name"] for m in r["models"]],
+        yticks=range(5),
+        yticklabels=["All four", "Omit 2", "Omit 3", "Omit 4", "Omit 5"],
+        xlabel="Mismatch score within each row · lower is closer",
+    )
+    ax.grid(False)
     fig.savefig(OUT / "sensitivity.png", dpi=145)
     plt.close(fig)
 
